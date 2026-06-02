@@ -1,0 +1,273 @@
+[gd_scene load_steps=26 format=3 uid="uid://room04g0g0g0g"]
+
+[ext_resource type="PackedScene" uid="uid://c8q0g0g0g0g0g" path="res://src/scenes/player.tscn" id="1_player"]
+[ext_resource type="Script" path="res://src/scripts/camera_follow.gd" id="2_camera"]
+[ext_resource type="Texture2D" path="res://assets/environment/archive_room_bg.png" id="3_bg"]
+[ext_resource type="Texture2D" path="res://assets/environment/archive_tileset_proxy.png" id="4_tileset"]
+[ext_resource type="Script" path="res://src/scripts/glass_lock.gd" id="5_glass_lock"]
+[ext_resource type="Script" path="res://src/scripts/voice_bell.gd" id="6_voice_bell"]
+[ext_resource type="Script" path="res://src/scripts/hazard_water.gd" id="7_water"]
+[ext_resource type="Script" path="res://src/scripts/silence_mote.gd" id="8_enemy"]
+[ext_resource type="PackedScene" uid="uid://hudg0g0g0g0g0" path="res://src/scenes/hud.tscn" id="10_hud"]
+[ext_resource type="Script" path="res://src/scripts/room_controller.gd" id="11_room"]
+[ext_resource type="PackedScene" uid="uid://title0g0g0g0g" path="res://src/scenes/title_screen.tscn" id="12_title"]
+[ext_resource type="PackedScene" uid="uid://pause0g0g0g0g" path="res://src/scenes/pause_menu.tscn" id="13_pause"]
+[ext_resource type="PackedScene" uid="uid://govr0g0g0g0g0" path="res://src/scenes/game_over_screen.tscn" id="14_over"]
+[ext_resource type="Script" path="res://src/scripts/game_flow_controller.gd" id="15_flow"]
+[ext_resource type="Script" path="res://src/scripts/ink_warden.gd" id="16_warden"]
+[ext_resource type="Texture2D" path="res://assets/sprites/silence_mote_normal.png" id="17_sm_normal"]
+[ext_resource type="Texture2D" path="res://assets/sprites/voice_bell_broken.png" id="18_vb_broken"]
+[ext_resource type="Texture2D" path="res://assets/sprites/voice_bell_repaired.png" id="19_vb_repaired"]
+[ext_resource type="PackedScene" uid="uid://door0g0g0g0g0" path="res://src/scenes/room_door.tscn" id="20_door"]
+[ext_resource type="Texture2D" path="res://assets/enemies/ink_warden/ink_warden.png" id="21_warden_tex"]
+
+[sub_resource type="WorldBoundaryShape2D" id="WorldBoundaryShape2D_ground"]
+
+[sub_resource type="RectangleShape2D" id="RectangleShape2D_platform"]
+size = Vector2(80, 16)
+
+[sub_resource type="RectangleShape2D" id="RectangleShape2D_lock"]
+size = Vector2(16, 48)
+
+[sub_resource type="RectangleShape2D" id="RectangleShape2D_bell"]
+size = Vector2(16, 24)
+
+[sub_resource type="RectangleShape2D" id="RectangleShape2D_water"]
+size = Vector2(120, 24)
+
+[sub_resource type="CircleShape2D" id="CircleShape2D_enemy"]
+radius = 8.0
+
+[sub_resource type="RectangleShape2D" id="RectangleShape2D_hurtbox"]
+size = Vector2(20, 20)
+
+[sub_resource type="RectangleShape2D" id="RectangleShape2D_warden"]
+size = Vector2(20, 42)
+
+[sub_resource type="RectangleShape2D" id="RectangleShape2D_warden_hurtbox"]
+size = Vector2(24, 48)
+
+[node name="RoomArchive04" type="Node2D"]
+
+[node name="Background" type="Sprite2D" parent="."]
+position = Vector2(240, 135)
+texture = ExtResource("3_bg")
+
+[node name="Ground" type="StaticBody2D" parent="."]
+collision_layer = 1
+
+[node name="CollisionShape2D" type="CollisionShape2D" parent="Ground"]
+position = Vector2(240, 250)
+shape = SubResource("WorldBoundaryShape2D_ground")
+
+[node name="Platforms" type="Node2D" parent="."]
+
+[node name="Platform1" type="StaticBody2D" parent="Platforms"]
+position = Vector2(80, 200)
+collision_layer = 1
+
+[node name="CollisionShape2D" type="CollisionShape2D" parent="Platforms/Platform1"]
+shape = SubResource("RectangleShape2D_platform")
+
+[node name="Sprite2D" type="Sprite2D" parent="Platforms/Platform1"]
+self_modulate = Color(0.055, 0.2, 0.29, 1)
+scale = Vector2(80, 16)
+texture = ExtResource("4_tileset")
+region_enabled = true
+region_rect = Rect2(0, 0, 16, 16)
+
+[node name="Platform2" type="StaticBody2D" parent="Platforms"]
+position = Vector2(240, 170)
+collision_layer = 1
+
+[node name="CollisionShape2D" type="CollisionShape2D" parent="Platforms/Platform2"]
+shape = SubResource("RectangleShape2D_platform")
+
+[node name="Sprite2D" type="Sprite2D" parent="Platforms/Platform2"]
+self_modulate = Color(0.055, 0.2, 0.29, 1)
+scale = Vector2(80, 16)
+texture = ExtResource("4_tileset")
+region_enabled = true
+region_rect = Rect2(0, 0, 16, 16)
+
+[node name="Platform3" type="StaticBody2D" parent="Platforms"]
+position = Vector2(400, 140)
+collision_layer = 1
+
+[node name="CollisionShape2D" type="CollisionShape2D" parent="Platforms/Platform3"]
+shape = SubResource("RectangleShape2D_platform")
+
+[node name="Sprite2D" type="Sprite2D" parent="Platforms/Platform3"]
+self_modulate = Color(0.055, 0.2, 0.29, 1)
+scale = Vector2(80, 16)
+texture = ExtResource("4_tileset")
+region_enabled = true
+region_rect = Rect2(0, 0, 16, 16)
+
+[node name="GlassLock" type="StaticBody2D" parent="."]
+position = Vector2(460, 116)
+collision_layer = 16
+collision_mask = 0
+script = ExtResource("5_glass_lock")
+
+[node name="CollisionShape2D" type="CollisionShape2D" parent="GlassLock"]
+shape = SubResource("RectangleShape2D_lock")
+
+[node name="Sprite2D" type="Sprite2D" parent="GlassLock"]
+self_modulate = Color(0.412, 0.78, 0.808, 1)
+scale = Vector2(1, 2)
+texture = ExtResource("4_tileset")
+region_enabled = true
+region_rect = Rect2(32, 32, 16, 16)
+
+[node name="VoiceBell" type="Area2D" parent="."]
+position = Vector2(240, 146)
+collision_layer = 16
+collision_mask = 2
+script = ExtResource("6_voice_bell")
+
+[node name="CollisionShape2D" type="CollisionShape2D" parent="VoiceBell"]
+shape = SubResource("RectangleShape2D_bell")
+
+[node name="Sprite2D" type="Sprite2D" parent="VoiceBell"]
+texture = ExtResource("18_vb_broken")
+
+[node name="ShardArea" type="Area2D" parent="VoiceBell"]
+monitoring = false
+
+[node name="CollisionShape2D" type="CollisionShape2D" parent="VoiceBell/ShardArea"]
+shape = SubResource("RectangleShape2D_bell")
+
+[node name="HazardWater" type="Area2D" parent="."]
+position = Vector2(200, 238)
+collision_layer = 8
+collision_mask = 2
+script = ExtResource("7_water")
+
+[node name="CollisionShape2D" type="CollisionShape2D" parent="HazardWater"]
+shape = SubResource("RectangleShape2D_water")
+
+[node name="Sprite2D" type="Sprite2D" parent="HazardWater"]
+self_modulate = Color(0.114, 0.396, 0.439, 0.6)
+scale = Vector2(120, 24)
+texture = ExtResource("4_tileset")
+region_enabled = true
+region_rect = Rect2(128, 128, 16, 16)
+
+[node name="SilenceMote1" type="CharacterBody2D" parent="."]
+position = Vector2(120, 184)
+collision_layer = 4
+collision_mask = 3
+script = ExtResource("8_enemy")
+
+[node name="CollisionShape2D" type="CollisionShape2D" parent="SilenceMote1"]
+shape = SubResource("CircleShape2D_enemy")
+
+[node name="Sprite2D" type="Sprite2D" parent="SilenceMote1"]
+texture = ExtResource("17_sm_normal")
+
+[node name="Hurtbox" type="Area2D" parent="SilenceMote1"]
+collision_layer = 4
+collision_mask = 2
+
+[node name="CollisionShape2D" type="CollisionShape2D" parent="SilenceMote1/Hurtbox"]
+shape = SubResource("RectangleShape2D_hurtbox")
+
+[node name="WarnIndicator" type="Node2D" parent="SilenceMote1"]
+visible = false
+
+[node name="SilenceMote2" type="CharacterBody2D" parent="."]
+position = Vector2(400, 124)
+collision_layer = 4
+collision_mask = 3
+script = ExtResource("8_enemy")
+
+[node name="CollisionShape2D" type="CollisionShape2D" parent="SilenceMote2"]
+shape = SubResource("CircleShape2D_enemy")
+
+[node name="Sprite2D" type="Sprite2D" parent="SilenceMote2"]
+texture = ExtResource("17_sm_normal")
+
+[node name="Hurtbox" type="Area2D" parent="SilenceMote2"]
+collision_layer = 4
+collision_mask = 2
+
+[node name="CollisionShape2D" type="CollisionShape2D" parent="SilenceMote2/Hurtbox"]
+shape = SubResource("RectangleShape2D_hurtbox")
+
+[node name="WarnIndicator" type="Node2D" parent="SilenceMote2"]
+visible = false
+
+[node name="InkWarden" type="CharacterBody2D" parent="."]
+position = Vector2(240, 128)
+collision_layer = 4
+collision_mask = 3
+script = ExtResource("16_warden")
+
+[node name="CollisionShape2D" type="CollisionShape2D" parent="InkWarden"]
+shape = SubResource("RectangleShape2D_warden")
+
+[node name="Sprite2D" type="Sprite2D" parent="InkWarden"]
+texture = ExtResource("21_warden_tex")
+
+[node name="Hurtbox" type="Area2D" parent="InkWarden"]
+collision_layer = 4
+collision_mask = 2
+
+[node name="CollisionShape2D" type="CollisionShape2D" parent="InkWarden/Hurtbox"]
+shape = SubResource("RectangleShape2D_warden_hurtbox")
+
+[node name="ShieldVisual" type="Node2D" parent="InkWarden"]
+
+[node name="ShieldSprite" type="Sprite2D" parent="InkWarden/ShieldVisual"]
+self_modulate = Color(0.412, 0.78, 0.808, 0.4)
+scale = Vector2(1.2, 1.2)
+texture = ExtResource("4_tileset")
+region_enabled = true
+region_rect = Rect2(160, 160, 16, 16)
+
+[node name="Player" parent="." instance=ExtResource("1_player")]
+position = Vector2(40, 180)
+
+[node name="Camera2D" type="Camera2D" parent="."]
+script = ExtResource("2_camera")
+target = NodePath("../Player")
+smoothing = 8.0
+look_ahead = 16.0
+vertical_offset = -8.0
+
+[node name="HUD" parent="." instance=ExtResource("10_hud")]
+
+[node name="RoomController" type="Node2D" parent="."]
+script = ExtResource("11_room")
+room_id = "archive_04"
+completion_shards = 10
+
+[node name="RoomBoundary" type="StaticBody2D" parent="."]
+collision_layer = 1
+
+[node name="LeftWall" type="CollisionShape2D" parent="RoomBoundary"]
+position = Vector2(-10, 135)
+shape = SubResource("RectangleShape2D_platform")
+
+[node name="RightWall" type="CollisionShape2D" parent="RoomBoundary"]
+position = Vector2(490, 135)
+shape = SubResource("RectangleShape2D_platform")
+
+[node name="Ceiling" type="CollisionShape2D" parent="RoomBoundary"]
+position = Vector2(240, -10)
+shape = SubResource("RectangleShape2D_water")
+
+[node name="TitleScreen" parent="." instance=ExtResource("12_title")]
+
+[node name="PauseMenu" parent="." instance=ExtResource("13_pause")]
+
+[node name="GameOverScreen" parent="." instance=ExtResource("14_over")]
+
+[node name="RoomDoor" parent="." instance=ExtResource("20_door")]
+position = Vector2(470, 210)
+target_room_path = "res://src/scenes/main.tscn"
+target_spawn_point = Vector2(60, 180)
+
+[node name="GameFlowController" type="Node" parent="."]
+script = ExtResource("15_flow")
