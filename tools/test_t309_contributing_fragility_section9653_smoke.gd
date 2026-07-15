@@ -81,7 +81,7 @@ const _EXPECTED_RELATIONSHIPS = [
 ]
 
 const _EXPECTED_FORBIDDEN_SECTIONS = [
-	"### 9.6.54",  # 0 漂
+	"### 9.6.55",  # T310 #238 预留: 5 verb windup VFX `trigger()` + 视觉组 拼接 1:1 严格分离契约 polish 模式 文档化
 ]
 
 const _EXPECTED_REQUIRED_5_VERB_VISUAL_GROUP = true
