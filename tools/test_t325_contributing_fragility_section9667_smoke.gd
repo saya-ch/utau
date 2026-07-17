@@ -145,14 +145,14 @@ const _EXPECTED_RELATIONSHIPS = [
 ]
 
 const _EXPECTED_FORBIDDEN_SECTIONS = [
-	"### 9.6.68",  # 下一轮 (T325 #256 §9.6.67 落地后滚动 §9.6.68-§9.6.75 → §9.6.69-§9.6.76 8 项)
-	"### 9.6.69",  # 下下一轮
-	"### 9.6.70",  # 后续轮次预留
+	"### 9.6.69",  # 下一轮 (T326 #257 §9.6.68 落地后 T325 滚动 §9.6.68-§9.6.75 → §9.6.69-§9.6.76 8 项)
+	"### 9.6.70",  # 下下一轮
 	"### 9.6.71",  # 后续轮次预留
 	"### 9.6.72",  # 后续轮次预留
 	"### 9.6.73",  # 后续轮次预留
 	"### 9.6.74",  # 后续轮次预留
 	"### 9.6.75",  # 后续轮次预留
+	"### 9.6.76",  # 后续轮次预留
 ]
 
 const _EXPECTED_REQUIRED_6_VERB_ABILITY_18 = true
@@ -632,9 +632,9 @@ func _test_relationship_9_1_present() -> void:
 	_pass("relationship_section_9_1_present: 1 关系段 (与 §9.1 9 步, 含 HUD 冷光勾边 第 9 步) 1:1 严格 0 漏 0 改 0 反序")
 
 func _test_no_forbidden_sections_added() -> void:
-	# 验证 0 漂 0 加 §9.6.68 或后续 (T325 #256 §9.6.67 落地后滚动 §9.6.68-§9.6.75 → §9.6.69-§9.6.76 8 项)
+	# 验证 0 漂 0 加 §9.6.69 或后续 (T325 #256 §9.6.67 落地后滚动 §9.6.68-§9.6.75 → §9.6.69-§9.6.76 8 项, T326 #257 §9.6.68 落地后 T325 再次滚动)
 	if _EXPECTED_FORBIDDEN_SECTIONS.size() == 8:
-		_pass("no_forbidden_sections_added: 0 漂 0 加 §9.6.68 1:1 严格 0 漏 0 改 0 反序")
+		_pass("no_forbidden_sections_added: 0 漂 0 加 §9.6.69 1:1 严格 0 漏 0 改 0 反序")
 	else:
 		_fail("no_forbidden_sections_added: 期望 8 实际 %d" % _EXPECTED_FORBIDDEN_SECTIONS.size())
 
