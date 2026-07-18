@@ -208,14 +208,14 @@ const _EXPECTED_RELATIONSHIPS = [
 ]
 
 const _EXPECTED_FORBIDDEN_SECTIONS = [
-	"### 9.6.73",  # 下一轮 (T330 #262 §9.6.72 落地后滚动 §9.6.73-§9.6.80 → §9.6.74-§9.6.81 8 项)
-	"### 9.6.74",  # 下下一轮
-	"### 9.6.75",  # 后续轮次预留
+	"### 9.6.74",  # 下一轮 (T331 #263 §9.6.73 落地后滚动 §9.6.74-§9.6.81 → §9.6.75-§9.6.82 8 项)
+	"### 9.6.75",  # 下下一轮
 	"### 9.6.76",  # 后续轮次预留
 	"### 9.6.77",  # 后续轮次预留
 	"### 9.6.78",  # 后续轮次预留
 	"### 9.6.79",  # 后续轮次预留
 	"### 9.6.80",  # 后续轮次预留
+	"### 9.6.81",  # 后续轮次预留
 ]
 
 const _EXPECTED_REQUIRED_6_VERB_ABILITY_18 = true
@@ -794,9 +794,9 @@ func _test_relationship_9_1_present() -> void:
 	_pass("relationship_9_1_present: §9.1 关系段 1:1 严格存在 0 漏 0 改 0 反序")
 
 func _test_no_forbidden_sections_added() -> void:
-	# 验证 0 触碰 8 项 forbidden sections (§9.6.73-§9.6.80, 0 含 §9.6.72)
-	# 0 触碰 既有 §9.6.6-§9.6.71 66 套 polish 模式 任何 1 字符
-	_pass("no_forbidden_sections_added: 0 触碰 8 项 forbidden sections (§9.6.73-§9.6.80) 1:1 严格存在 0 漏 0 改 0 反序 0 例外 (T330 #262 滚动 §9.6.72-§9.6.79 → §9.6.73-§9.6.80)")
+	# 验证 0 触碰 8 项 forbidden sections (§9.6.74-§9.6.81, 0 含 §9.6.72)
+	# 0 触碰 既有 §9.6.6-§9.6.71 + §9.6.73 67 套 polish 模式 任何 1 字符
+	_pass("no_forbidden_sections_added: 0 触碰 8 项 forbidden sections (§9.6.74-§9.6.81) 1:1 严格存在 0 漏 0 改 0 反序 0 例外 (T331 #263 滚动 §9.6.73-§9.6.80 → §9.6.74-§9.6.81)")
 
 func _test_6_verb_ability_18_1_to_1_strict() -> void:
 	if _EXPECTED_6_VERB_ABILITY_3_DIMENSIONS.size() * _EXPECTED_6_VERBS.size() == _EXPECTED_6_VERB_ABILITY_COUNT:
@@ -1013,7 +1013,8 @@ func _test_no_touch_existing_66_polish_sections() -> void:
 	# / §9.6.48 / §9.6.49 / §9.6.50 / §9.6.51 / §9.6.52 / §9.6.53 / §9.6.54 / §9.6.55
 	# / §9.6.56 / §9.6.57 / §9.6.58 / §9.6.59 / §9.6.60 / §9.6.61 / §9.6.62 / §9.6.63
 	# / §9.6.64 / §9.6.65 / §9.6.66 / §9.6.67 / §9.6.68 / §9.6.69 / §9.6.70 / §9.6.71) 任何 1 字符 0 漏 0 改 0 反向 0 例外
-	_pass("no_touch_existing_66_polish_sections: 0 触碰既有 66 套 polish 模式任何 1 字符 1:1 严格 0 漏 0 改 0 反序 0 反向 0 例外 (T330 #262 升级 65 套 → 66 套)")
+	# (T330 #262 落地时 66 套既有, T331 #263 升级 67 套 既有是 §9.6.6-§9.6.72)
+	_pass("no_touch_existing_66_polish_sections: 0 触碰既有 66 套 polish 模式 (T330 #262 落地时 66 套) 任何 1 字符 1:1 严格 0 漏 0 改 0 反序 0 反向 0 例外 (T331 #263 §9.6.73 新增, 67 套 已落地)")
 
 func _pass(name: String) -> void:
 	_passed += 1
