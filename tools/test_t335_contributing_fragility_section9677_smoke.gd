@@ -86,7 +86,6 @@ const _EXPECTED_REQUIRED_SECTIONS := [
 	"### 9.6.77",
 ]
 const _EXPECTED_FORBIDDEN_SECTIONS := [
-	"### 9.6.78",
 	"### 9.6.79",
 	"### 9.6.80",
 	"### 9.6.81",
@@ -94,6 +93,7 @@ const _EXPECTED_FORBIDDEN_SECTIONS := [
 	"### 9.6.83",
 	"### 9.6.84",
 	"### 9.6.85",
+	"### 9.6.86",
 ]
 const _EXPECTED_SECTION_9_6_77_TITLE := "### 9.6.77 6 verb ability + 5 verb windup VFX + 6 verb 调色六元组 + 6 verb audio 家族 1 维度 + 6 verb HUD 冷光勾边 1 维度 + 6 verb 调色家族 灰度 1 维度 + 6 verb 调色家族 亮边 1 维度 + 6 verb 调色家族 暗边 1 维度 + 6 verb 调色家族 饱和度 1 维度 + 6 verb 调色家族 中点 1 维度 + 6 verb 视觉组 base shader 1 维度 + 6 verb cooldown ready jingle 1 维度 + 6 verb 调色家族 色调 1 维度 + 6 verb 调色家族 暖度 1 维度 + 6 verb 视觉组 形状 1 维度 + 6 verb 视觉组 时长 1 维度 + 6 verb 视觉组 起点偏移 1 维度 + 6 verb 视觉组 终点偏移 1 维度 + 6 verb 视觉组 旋转 1 维度 跨层 21 维度拼接 1:1 严格分离契约 polish 模式 (T335 #268 跨 1 任务 1 轮落地) 文档化"
 const _EXPECTED_ELEMENT_COUNT := 128
