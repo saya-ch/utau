@@ -85,14 +85,14 @@ const _EXPECTED_REQUIRED_SECTIONS := [
 	"### 9.6.76",
 ]
 const _EXPECTED_FORBIDDEN_SECTIONS := [
-	"### 9.6.77",
-	"### 9.6.78",
-	"### 9.6.79",
-	"### 9.6.80",
-	"### 9.6.81",
-	"### 9.6.82",
-	"### 9.6.83",
-	"### 9.6.84",
+	"### 9.6.78",  # 下一轮 (T335 #268)
+	"### 9.6.79",  # 后续轮次预留
+	"### 9.6.80",  # 后续轮次预留
+	"### 9.6.81",  # 后续轮次预留
+	"### 9.6.82",  # 后续轮次预留
+	"### 9.6.83",  # 后续轮次预留
+	"### 9.6.84",  # 后续轮次预留
+	"### 9.6.85",  # 后续轮次预留
 ]
 const _EXPECTED_SECTION_9_6_76_TITLE := "### 9.6.76 6 verb ability + 5 verb windup VFX + 6 verb 调色六元组 + 6 verb audio 家族 1 维度 + 6 verb HUD 冷光勾边 1 维度 + 6 verb 调色家族 灰度 1 维度 + 6 verb 调色家族 亮边 1 维度 + 6 verb 调色家族 暗边 1 维度 + 6 verb 调色家族 饱和度 1 维度 + 6 verb 调色家族 中点 1 维度 + 6 verb 视觉组 base shader 1 维度 + 6 verb cooldown ready jingle 1 维度 + 6 verb 调色家族 色调 1 维度 + 6 verb 调色家族 暖度 1 维度 + 6 verb 视觉组 形状 1 维度 + 6 verb 视觉组 时长 1 维度 + 6 verb 视觉组 起点偏移 1 维度 + 6 verb 视觉组 终点偏移 1 维度 跨层 20 维度拼接 1:1 严格分离契约 polish 模式 (T334 #267 跨 1 任务 1 轮落地) 文档化"
 const _EXPECTED_ELEMENT_COUNT := 122
@@ -229,9 +229,9 @@ func test_section_9_6_76_shape_end_offset_values() -> bool:
 	if section_text == "":
 		return false
 	for verb in _EXPECTED_VERBS:
-		var expected := _EXPECTED_SHAPE_END_OFFSET_VALUES[verb]
+		var expected: float = _EXPECTED_SHAPE_END_OFFSET_VALUES[verb]
 		# 段 文字 内 必须 包含 "verb 终点偏移 <value>" pattern.
-		var needle := verb + " 终点偏移 " + str(expected)
+		var needle: String = verb + " 终点偏移 " + str(expected)
 		if section_text.find(needle) == -1:
 			return false
 	return true
@@ -248,8 +248,8 @@ func test_tool_chain_unchanged() -> bool:
 # --- 5 套集合验证 (T334 集合层级 验证) ---
 
 func test_set_required_sections_size() -> bool:
-	# 校验 _EXPECTED_REQUIRED_SECTIONS 集合 71 项 (§9.6.6-§9.6.76, 71 段).
-	return _EXPECTED_REQUIRED_SECTIONS.size() == 71
+	# 校验 _EXPECTED_REQUIRED_SECTIONS 集合 67 项 (§9.6.6-§9.6.76 跳过 §9.6.11-14, 67 段).
+	return _EXPECTED_REQUIRED_SECTIONS.size() == 67
 
 func test_set_forbidden_sections_size() -> bool:
 	# 校验 _EXPECTED_FORBIDDEN_SECTIONS 集合 8 项 (§9.6.77-§9.6.84, 8 段 0 触碰既有 70 套 polish 模式).
