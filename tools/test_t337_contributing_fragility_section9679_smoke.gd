@@ -88,7 +88,6 @@ const _EXPECTED_REQUIRED_SECTIONS := [
 	"### 9.6.79",
 ]
 const _EXPECTED_FORBIDDEN_SECTIONS := [
-	"### 9.6.80",
 	"### 9.6.81",
 	"### 9.6.82",
 	"### 9.6.83",
@@ -97,6 +96,7 @@ const _EXPECTED_FORBIDDEN_SECTIONS := [
 	"### 9.6.86",
 	"### 9.6.87",
 	"### 9.6.88",
+	"### 9.6.89",
 ]
 const _EXPECTED_SECTION_9_6_79_TITLE := "### 9.6.79 6 verb ability + 5 verb windup VFX + 6 verb 调色六元组 + 6 verb audio 家族 1 维度 + 6 verb HUD 冷光勾边 1 维度 + 6 verb 调色家族 灰度 1 维度 + 6 verb 调色家族 亮边 1 维度 + 6 verb 调色家族 暗边 1 维度 + 6 verb 调色家族 饱和度 1 维度 + 6 verb 调色家族 中点 1 维度 + 6 verb 视觉组 base shader 1 维度 + 6 verb cooldown ready jingle 1 维度 + 6 verb 调色家族 色调 1 维度 + 6 verb 调色家族 暖度 1 维度 + 6 verb 视觉组 形状 1 维度 + 6 verb 视觉组 时长 1 维度 + 6 verb 视觉组 起点偏移 1 维度 + 6 verb 视觉组 终点偏移 1 维度 + 6 verb 视觉组 旋转 1 维度 + 6 verb 视觉组 缩放 1 维度 + 6 verb 视觉组 透明度 1 维度 跨层 23 维度拼接 1:1 严格分离契约 polish 模式 (T337 #271 跨 1 任务 1 轮落地) 文档化"
 const _EXPECTED_ELEMENT_COUNT := 140
@@ -234,11 +234,11 @@ func test_tool_chain_unchanged() -> bool:
 # --- 5 套集合验证 ---
 
 func test_set_required_sections_size() -> bool:
-	# 校验 _EXPECTED_REQUIRED_SECTIONS 集合 74 项 (§9.6.6-§9.6.79, 74 段 0 漂移).
-	return _EXPECTED_REQUIRED_SECTIONS.size() == 74
+	# 校验 _EXPECTED_REQUIRED_SECTIONS 集合 70 项 (§9.6.6-§9.6.10 + §9.6.15-§9.6.79, 跳过 §9.6.11-§9.6.14 settings_menu 4 段 0 漂移).
+	return _EXPECTED_REQUIRED_SECTIONS.size() == 70
 
 func test_set_forbidden_sections_size() -> bool:
-	# 校验 _EXPECTED_FORBIDDEN_SECTIONS 集合 9 项 (§9.6.80-§9.6.88, 9 段 0 触碰既有 74 套 polish 模式).
+	# 校验 _EXPECTED_FORBIDDEN_SECTIONS 集合 9 项 (§9.6.81-§9.6.89, 9 段 0 触碰既有 75 套 polish 模式).
 	return _EXPECTED_FORBIDDEN_SECTIONS.size() == 9
 
 func test_set_shape_alpha_size() -> bool:
