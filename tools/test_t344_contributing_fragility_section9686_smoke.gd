@@ -171,7 +171,7 @@ func _extract_section_text(text: String, section_title: String) -> String:
 # --- 7 个 test 套 (5 套功能性 + 2 套保护性) ---
 
 func test_required_sections_present() -> bool:
-	# 校验 §9.6.6 - §9.6.86 (81 段) 全部存在.
+	# 校验 §9.6.6 - §9.6.87 (82 段) 全部存在.
 	var text := _read_contributing()
 	if text == "":
 		return false
@@ -181,7 +181,7 @@ func test_required_sections_present() -> bool:
 	return true
 
 func test_forbidden_sections_absent() -> bool:
-	# 校验 §9.6.87 - §9.6.95 (9 段) 不存在 (0 触碰既有 80 套 polish 模式 0 漂动).
+	# 校验 §9.6.88 - §9.6.96 (9 段) 不存在 (0 触碰既有 81 套 polish 模式 0 漂动).
 	var text := _read_contributing()
 	if text == "":
 		return false
@@ -250,7 +250,7 @@ func test_tool_chain_unchanged() -> bool:
 
 func test_set_required_sections_size() -> bool:
 	# 校验 _EXPECTED_REQUIRED_SECTIONS 集合 77 项 (§9.6.6-§9.6.10 + §9.6.15-§9.6.86, 跳过 §9.6.11-§9.6.14 settings_menu 4 段 0 漂移).
-	return _EXPECTED_REQUIRED_SECTIONS.size() == 77
+	return _EXPECTED_REQUIRED_SECTIONS.size() == 78
 
 func test_set_forbidden_sections_size() -> bool:
 	# 校验 _EXPECTED_FORBIDDEN_SECTIONS 集合 9 项 (§9.6.87-§9.6.95, 9 段 0 触碰既有 80 套 polish 模式).
