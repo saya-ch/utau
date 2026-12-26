@@ -3,12 +3,23 @@
 Agent 描述预期效果，模型看图对比，评分并给出 KEEP/RETRY/DISCARD 意见。
 """
 
-import base64, json, time, threading
+import base64, json, os, time, threading
 import requests
 from io import BytesIO
 from PIL import Image
 
-API_KEY = "REDACTED_DASHSCOPE_KEY"
+def _load_api_key() -> str:
+    """从环境变量读取阿里云百炼 DashScope API Key，禁止硬编码在代码中。"""
+    try:
+        return os.environ["DASHSCOPE_API_KEY"]
+    except KeyError:
+        raise RuntimeError(
+            "未设置环境变量 DASHSCOPE_API_KEY。"
+            "请先执行: export DASHSCOPE_API_KEY=<你的阿里云百炼 DashScope API Key>。"
+            "（Key 在阿里云百炼控制台获取）。出于安全考虑，本脚本不允许把 API Key 硬编码在代码里。"
+        ) from None
+
+API_KEY = _load_api_key()
 API_URL = "https://dashscope.aliyuncs.com/compatible-mode/v1/chat/completions"
 
 # ─── 模型梯队（仅多模态 vision 模型） ───
